@@ -1,0 +1,9 @@
+services:
+  aplicacion:
+    build: .
+    container_name: Project
+    ports:
+      - "9036:3000"
+    env_file:
+      - .env
+    restart: unless-stopped

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>RapidExpress | Panel de gestión</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="RapidExpress, inicio">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>rapid<span class="brand-light">express</span></span>
+      </a>
+
+      <p class="nav-label">MENÚ PRINCIPAL</p>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" type="button" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">◫</span> Resumen
+        </button>
+        <button class="nav-link" type="button" data-view="envios">
+          <span class="nav-icon" aria-hidden="true">▣</span> Envíos
+        </button>
+        <button class="nav-link" type="button" data-view="clientes">
+          <span class="nav-icon" aria-hidden="true">♙</span> Clientes
+        </button>
+        <button class="nav-link" type="button" data-view="repartidores">
+          <span class="nav-icon" aria-hidden="true">♧</span> Repartidores
+        </button>
+        <button class="nav-link" type="button" data-view="reportes">
+          <span class="nav-icon" aria-hidden="true">▤</span> Consultas
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="api-indicator"><span class="status-dot"></span> API RapidExpress</span>
+        <small>Panel de administración</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span>RapidExpress</span><span class="breadcrumb-separator">/</span><strong id="page-title">Resumen</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <span class="avatar" aria-label="Administrador">A</span>
+        </div>
+      </header>
+
+      <div class="page-content" id="page-content" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span> Cargando información...</div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="form-modal" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">RAPIDEXPRESS</p>
+        <h2 id="modal-title">Nuevo registro</h2>
+      </div>
+      <button class="icon-button" type="button" data-close-modal aria-label="Cerrar">×</button>
+    </div>
+    <form id="record-form">
+      <div class="modal-body" id="modal-fields"></div>
+      <div class="modal-actions">
+        <button class="button button-quiet" type="button" data-close-modal>Cancelar</button>
+        <button class="button button-primary" id="submit-record" type="submit">Guardar registro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>
