@@ -1,7 +1,7 @@
 services:
   aplicacion:
     build: .
-    container_name: Project
+    container_name: U20231510
     ports:
       - "9036:3000"
     env_file:
